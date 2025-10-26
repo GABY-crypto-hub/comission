@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  text-align: center;
+  padding: 50px;
+  color: #333;
+}
+
+h1 {
+  color: #0066cc;
+  margin-bottom: 20px;
+}
+
+.report {
+  background: white;
+  padding: 30px;
+  margin: auto;
+  width: 60%;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+p {
+  font-size: 1.2em;
+  margin: 10px 0;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commission Calculator</title>
+  <link rel="stylesheet" href="C:\Users\gabri\OneDrive\Documents\style.css">
+</head>
+<body>
+  <h1>Commission Calculator </h1>
+  <script>
+    let name = prompt("Please enter your name:");
+    let sales; 
+    let subtotal = 0;
+
+    do {
+      sales = prompt("Enter a sale amount in dollars and cents, or type 'Done' to finish:");
+      if (sales.toLowerCase() !== "done" && !isNaN(sales) && sales.trim() !== "") {
+        subtotal += parseFloat(sales);
+      }
+    } while (sales.toLowerCase() !== "done");
+
+    let commissionRate = 0;
+    if (subtotal <= 0) {
+      commissionRate = 0;
+    } else if (subtotal <= 499.99) {
+      commissionRate = 0.05;
+    } else if (subtotal <= 999.99) {
+      commissionRate = 0.10;
+    } else {
+      commissionRate = 0.15;
+    }
+
+    let commission = subtotal * commissionRate;
+    let totalEarnings = subtotal + commission;
+
+    let formatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    let percentFormatter = (commissionRate * 100).toFixed(2) + "%";
+
+    document.write(`
+      <div class="report">
+        <h2>Hello ${name}, Here is your Weekly Commission Report.</h2>
+        <p>Your sales total is ${formatter.format(subtotal)}, so your commission rate is ${percentFormatter}.</p>
+        <p>Your total commission is ${formatter.format(commission)}.</p>
+        <p>Your total earnings are ${formatter.format(totalEarnings)}.</p>
+      </div>
+    `);
+  </script>
+</body>
+</html>
